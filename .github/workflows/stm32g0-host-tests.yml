@@ -1,0 +1,10 @@
+name: STM32G0 host firmware tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S stm32g0 -B stm32g0/build -DCMAKE_BUILD_TYPE=Debug
+      - run: cmake --build stm32g0/build
+      - run: ctest --test-dir stm32g0/build --output-on-failure
